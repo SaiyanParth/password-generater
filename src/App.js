@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { generatePassword } from './utils';
 import './App.css';
 
@@ -31,7 +31,7 @@ function App() {
 
   React.useEffect(() => {
     handleGeneratePassword();
-  }, []);
+  }, [handleGeneratePassword]);
 
   return (
     <div className="container">
