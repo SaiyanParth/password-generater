@@ -10,7 +10,7 @@ function App() {
   const [includeSymbols, setIncludeSymbols] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  const handleGeneratePassword = () => {
+  const handleGeneratePassword = useCallback(() => {
     const newPassword = generatePassword(
       length,
       includeUppercase,
@@ -19,7 +19,7 @@ function App() {
     );
     setPassword(newPassword);
     setCopied(false);
-  };
+  }, [length, includeUppercase, includeNumbers, includeSymbols]);
 
   const handleCopyPassword = () => {
     if (password) {
